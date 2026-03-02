@@ -6,6 +6,10 @@ const porta = 3002;
 
 const app = express();
 
+var listabovinos = [];
+
+app.use(express.urlencoded({extended: true}));
+
 app.listen(porta,host, () => {
     console.log(`Servidor rodando em http://:${host}:${porta}`);
 });
@@ -102,4 +106,75 @@ app.get ('/',(req,res) => {
         </html>
         `);
 
+        res.end();
+
+});
+
+app.post('/',(req,res) => {
+
+    const identificacao = req.body.identificacao;
+    const raca = req.body.raca;
+    const sexo = req.body.sexo;
+    const idade = req.body.idade;
+
+    listabovinos.push(
+        {
+            "identificacao" : identificacao,
+            "raca" : raca,
+            "sexo" : sexo,
+            "idade" : idade
+
+        }
+    );
+
+    res.redirect("/listabovinos");
+
+});
+
+app.get("/listabovinos", (req, res) => {
+    res.write(`
+    <!DOCTYPE html>
+    <html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <title>Lista de Bovinos</title>
+        <style>
+            body { font-family: Arial; padding:20px; background:#f4f7f6; }
+            h2 { color:#2e7d32; }
+            table { border-collapse: collapse; width:100%; background:#fff; }
+            th, td { border:1px solid #ccc; padding:8px; text-align:center; }
+            th { background:#2e7d32; color:#fff; }
+            button { margin-top:15px; padding:8px 12px; background:#2e7d32; color:#fff; border:none; border-radius:4px; cursor:pointer; }
+        </style>
+    </head>
+    <body>
+        <h2>Lista de Bovinos</h2>
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Raça</th>
+                <th>Sexo</th>
+                <th>Idade (meses)</th>
+            </tr>
+    `);
+
+    for (let i = 0; i < listabovinos.length; i++) {
+        res.write(`
+            <tr>
+                <td>${listabovinos[i].identificacao}</td>
+                <td>${listabovinos[i].raca}</td>
+                <td>${listabovinos[i].sexo}</td>
+                <td>${listabovinos[i].idade}</td>
+            </tr>
+        `);
+    }
+
+    res.write(`
+        </table>
+        <a href="/"><button>Cadastrar mais</button></a>
+    </body>
+    </html>
+    `);
+
+    res.end();
 });
