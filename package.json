@@ -1,0 +1,30 @@
+{
+  "name": "atividadeavaliativa2renatoppi",
+  "version": "1.0.0",
+  "description": "Atividade valendo nota de PPI",
+  "keywords": [
+    "PPI",
+    "node",
+    "express",
+    "avaliaçao"
+  ],
+  "homepage": "https://github.com/milhoranca21-del/AtividadeAvaliativa2RenatoPPI#readme",
+  "bugs": {
+    "url": "https://github.com/milhoranca21-del/AtividadeAvaliativa2RenatoPPI/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/milhoranca21-del/AtividadeAvaliativa2RenatoPPI.git"
+  },
+  "license": "ISC",
+  "author": "Arthur ferreira milhorança",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": " node index.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
